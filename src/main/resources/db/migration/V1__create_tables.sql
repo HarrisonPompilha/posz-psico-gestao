@@ -1,5 +1,3 @@
-CREATE DATABASE psicogestao;
-
 CREATE TABLE psicologo (
                         id UUID PRIMARY KEY,
                         crp VARCHAR(50) UNIQUE NOT NULL,
@@ -17,13 +15,13 @@ CREATE TABLE paciente (
                        telefone VARCHAR(20),
                        email VARCHAR(255),
                        valor_cobrado DECIMAL(10,2),
-                       psicologo_id UUID REFERENCES psicologos(id)
+                       psicologo_id UUID REFERENCES psicologo(id)
 );
 
-CREATE TABLE sessoe (
+CREATE TABLE sessao (
                      id UUID PRIMARY KEY,
                      data_sessao TIMESTAMP NOT NULL,
                      fez_sessao BOOLEAN DEFAULT false,
-                     paciente_id UUID REFERENCES pacientes(id),
+                     paciente_id UUID REFERENCES paciente(id),
                      link_meet VARCHAR(255)
 );
