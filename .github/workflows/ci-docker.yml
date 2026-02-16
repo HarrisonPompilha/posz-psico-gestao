@@ -1,4 +1,4 @@
-name: CI - Build, Test and Publish Docker Image
+name: Builda Imagem
 
 on:
   push:
