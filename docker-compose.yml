@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: posz-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: posz_psico_gestao
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - posz-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: posz-psico-gestao-app
+    ports:
+      - "8080:8080"
+    environment:
+      MONGODB_URI: mongodb://admin:password@mongodb:27017/posz_psico_gestao?authSource=admin
+      MONGODB_DATABASE: posz_psico_gestao
+      JWT_SECRET: your_jwt_secret_key_here_change_in_production
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - posz-network
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+
+networks:
+  posz-network:
+    driver: bridge
