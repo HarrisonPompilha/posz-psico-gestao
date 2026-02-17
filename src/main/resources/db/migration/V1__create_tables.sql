@@ -21,7 +21,7 @@ CREATE TABLE psicologo
 (
     id         UUID PRIMARY KEY DEFAULT uuidv7(),
     usuario_id UUID UNIQUE        NOT NULL REFERENCES usuario (id) ON DELETE CASCADE,
-    crp        VARCHAR(50) UNIQUE NOT NULL,
+    crp        VARCHAR UNIQUE NOT NULL,
     valor_base DECIMAL(10, 2),
     created_at timestamptz      DEFAULT CURRENT_TIMESTAMP,
     updated_at timestamptz      DEFAULT CURRENT_TIMESTAMP

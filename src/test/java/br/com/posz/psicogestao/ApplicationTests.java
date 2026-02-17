@@ -1,12 +1,13 @@
 package br.com.posz.psicogestao;
 
 import org.junit.jupiter.api.Test;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
-class PoszPsicoGestaoApplicationTests {
+class ApplicationTests {
     @Test
     void shouldLoadBaseClass() {
-        assertThat(PoszPsicoGestaoApplication.class).isNotNull();
+        assertThat(Application.class).isNotNull();
     }
 
 }
