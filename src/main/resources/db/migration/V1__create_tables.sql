@@ -3,11 +3,11 @@ CREATE TYPE status_usuario AS ENUM ('PENDENTE', 'ATIVO', 'BLOQUEADO', 'DELETADO'
 CREATE TABLE usuario
 (
     id               UUID PRIMARY KEY             DEFAULT uuidv7(),
-    nome             VARCHAR(255)        NOT NULL,
-    email            VARCHAR(255) UNIQUE NOT NULL,
-    password         VARCHAR(255)        NOT NULL,
-    telefone         VARCHAR(20),
-    cpf              VARCHAR(11),
+    nome             VARCHAR        NOT NULL,
+    email            VARCHAR UNIQUE NOT NULL,
+    senha            VARCHAR        NOT NULL,
+    telefone         VARCHAR,
+    cpf              VARCHAR,
     status           status_usuario      NOT NULL DEFAULT 'PENDENTE',
     email_confirmado BOOLEAN                      DEFAULT FALSE,
     token_ativacao   TEXT,

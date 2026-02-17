@@ -2,15 +2,15 @@ spring:
   application:
     name: posz-psico-gestao
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/posz_psico_gestao}
-    username: ${SPRING_DATASOURCE_USERNAME:postgres}
-    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://szorilhamc.local:5432/psicogestao}
+    username: ${SPRING_DATASOURCE_USERNAME:psicogestao}
+    password: ${SPRING_DATASOURCE_PASSWORD:psicogestao}
     driver-class-name: org.postgresql.Driver
 
   flyway:
     enabled: true
     locations: classpath:db/migration
-    baseline-on-migrate: true
+    baseline-on-migrate: false
     validate-on-migrate: true
 
   jpa:

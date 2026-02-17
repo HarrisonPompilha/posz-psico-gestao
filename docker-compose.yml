@@ -2,14 +2,14 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:16
+    image: postgres:18.2
     container_name: posz-postgres
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: posz_psico_gestao
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      SPRING_DATASOURCE_DB: psicogestao
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
