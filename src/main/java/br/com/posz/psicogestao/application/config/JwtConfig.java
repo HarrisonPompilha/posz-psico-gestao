@@ -1,4 +1,4 @@
-package br.com.posz.psicogestao.application.config.security;
+package br.com.posz.psicogestao.application.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

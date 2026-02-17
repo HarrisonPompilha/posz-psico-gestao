@@ -15,7 +15,7 @@ services:
     networks:
       - posz-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d posz_psico_gestao"]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d posz_psico_gestao" ]
       interval: 10s
       timeout: 5s
       retries: 5
