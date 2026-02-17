@@ -8,13 +8,13 @@ CREATE TABLE usuario
     password         VARCHAR(255)        NOT NULL,
     telefone         VARCHAR(20),
     cpf              VARCHAR(11),
-    status           status_usuario      NOT NULL DEFAULT 'pendente',
+    status           status_usuario      NOT NULL DEFAULT 'PENDENTE',
     email_confirmado BOOLEAN                      DEFAULT FALSE,
     token_ativacao   TEXT,
     ativado_em       timestamptz,
     created_at       timestamptz                  DEFAULT CURRENT_TIMESTAMP,
     updated_at       timestamptz                  DEFAULT CURRENT_TIMESTAMP,
-    role             VARCHAR(20)         NOT NULL CHECK (role IN ('ADMIN', 'PSICOLOGO', 'PACIENTE'))
+    role             VARCHAR         NOT NULL CHECK (role IN ('ADMIN', 'PSICOLOGO', 'PACIENTE'))
 );
 
 CREATE TABLE psicologo
@@ -22,7 +22,7 @@ CREATE TABLE psicologo
     id         UUID PRIMARY KEY DEFAULT uuidv7(),
     usuario_id UUID UNIQUE        NOT NULL REFERENCES usuario (id) ON DELETE CASCADE,
     crp        VARCHAR UNIQUE NOT NULL,
-    valor_base DECIMAL(10, 2),
+    valor_base NUMERIC,
     created_at timestamptz      DEFAULT CURRENT_TIMESTAMP,
     updated_at timestamptz      DEFAULT CURRENT_TIMESTAMP
 );
@@ -36,7 +36,7 @@ CREATE TABLE paciente
 CREATE TABLE agenda_psicologo
 (
     id            UUID PRIMARY KEY  DEFAULT uuidv7(),
-    valor_cobrado DECIMAL(10, 2),
+    valor_cobrado NUMERIC,
     psicologo_id  UUID     NOT NULL REFERENCES psicologo (id) ON DELETE CASCADE,
     paciente_id   UUID     NOT NULL REFERENCES paciente (id) ON DELETE RESTRICT,
     dia_semana    SMALLINT NOT NULL CHECK (dia_semana BETWEEN 0 AND 6),
